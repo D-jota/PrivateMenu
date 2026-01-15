@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1601御膳房</title>
+  <style>
+    html {
+      font-size: 32px;
+      font-family: "Microsoft YaHei", SimHei, sans-serif;
+    }
+
+    /* 导航栏样式 */
+    .nav {
+      display: flex;
+      background-color: #0d053a;
+      padding: 15px 15px;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 32px;
+      font-weight: bold;
+      padding: 10px 0;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      border-bottom: 3px solid #f24646;
+    }
+
+    /* 页面切换样式 */
+    .page {
+      display: block;
+      width: 100%;
+    }
+    .page.hidden {
+      display: none;
+    }
+
+    .tip{
+      background-color: rgb(240, 92, 34);
+      margin: 30rpx 10rpx 30rpx 10rpx;
+      padding-left: 10rpx;
+      border-radius: 50rpx;
+    } 
+
+    .welcome{
+      font-size: 32rpx;
+      font-weight: bold;
+      color:beige;
+    }
+
+    .swiper_image {
+      width: 100%;
+      height: 80%;
+      position: relative;
+      overflow: hidden;
+      padding: 10% 0;
+      box-sizing: border-box;
+    }
+
+    .swiper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .swiper-item {
+      flex-shrink: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .note{
+      background-color: rgb(243, 107, 107);
+      margin: 5vw 90vw 5vw 5vw;
+      padding-left: 40px;
+      border-radius: 50px;
+    }
+    .TheCategery{
+      font-size: 2rem;
+      color: rgb(56, 54, 54);
+      font-weight: bolder;
+    }
+
+    .container {
+      padding: 40px;
+      background-color: #f9f9f9;
+    }
+
+    .item {
+      display: flex;
+      flex-direction: row;
+      margin:3vw 5vw;
+      padding: 20px;
+      background-color: #bebdc0;
+      border-radius: 12px;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+    }
+
+    .item-image {
+      width: 30vw;
+      height: 30vw;
+      border-radius: 8px;
+      margin-right: 20px;
+      object-fit: cover;
+    }
+
+    .item-content {
+      margin-left: 5vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+
+    .item-title {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #333;
+      margin-top: 3vh;
+      margin-bottom: 30px;
+      display: block;
+    }
+
+    .item-desc {
+      font-size: 28px;
+      color: #666;
+      line-height: 1.4;
+      margin-bottom: 30px;
+      display: block;
+    }
+
+    .item-time{
+        font-size: 1rem;
+        color: #333;
+        margin-bottom: 3vh;
+        display: block;
+    }
+    /* 购物车部分 */
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #f9f9f9;
+      border-bottom: 1px solid #eee;
+    }
+    .cart-header h2 {
+      font-size: 36rpx;
+      color: #333;
+    }
+    .clear-cart {
+      border: none;
+      background-color: #ff4444;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .cart-container {
+      min-height: 60vh;
+    }
+    .cart-empty {
+      text-align: center;
+      padding: 50px 0;
+      color: #999;
+      font-size: 32rpx;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid #eee;
+      background-color: white;
+      margin: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .cart-item-image {
+      width: 20vw;
+      height: 20vw;
+      border-radius: 8px;
+      margin-right: 20px;
+      object-fit: cover;
+    }
+    .cart-item-info {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-item-title {
+      font-size: 32rpx;
+      font-weight: bold;
+      margin-bottom: 0;
+    }
+    .cart-item-time {
+      font-size: 28rpx;
+      color: #666;
+      margin: 0 20px 0 20px;
+    }
+    .cart-item-quantity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cart-item-num {
+      font-size: 28rpx;
+    }
+    .cart-item-delete {
+      color: #ff4444;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 28rpx;
+    }
+    .cart-footer {
+      position: sticky;
+      bottom: 0;
+      background-color: #fff;
+      padding: 20px 40px;
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .total-price {
+      font-size: 32rpx;
+      font-weight: bold;
+    }
+    .price-num {
+      color: #f05c22;
+    }
+    .checkout-btn {
+      background-color: #f05c22;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 28rpx;
+      cursor: pointer;
+    }
+
+    /* 弹窗样式 */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .modal {
+      width: 60%;
+      height: 80%;
+      background-color: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      overflow-y: auto; 
+      align-items: center;
+    }
+    .modal-header {
+      padding: 5px;
+      height:45px;
+      background-color: #f9795a;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .close-modal {
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 80px;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow-y: auto; 
+    }
+    .modal-image {
+      width: 48%;
+      height: 27%;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .modal-desc {
+      font-size: 24px;
+      color: #666;
+      line-height: 1.4;
+    }
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .num-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 28rpx;
+    }
+    #quantity-input {
+      width: 80px;
+      height: 40px;
+      text-align: center;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 28rpx;
+    }
+    .modal-footer {
+      padding: 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 20px;
+      border-top: 1px solid #eee;
+    }
+    .cancel-btn {
+      border: 1px solid #ccc;
+      background: transparent;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 28rpx;
+    }
+    .confirm-btn {
+      background-color: #f71d1df9;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 28rpx;
+    }
+
+    /* 通用隐藏类 */
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <button class="nav-btn active" id="menu-btn">菜品菜单</button>
+    <button class="nav-btn" id="cart-btn">我的购物车</button>
+  </nav>
+
+  <!-- 主菜单页面 -->
+  <div class="page" id="menu-page">
+    <!-- 近期热门菜 -->
+    <!-- <div class="note">
+      <span class="TheCategery">近期热门菜</span>
+    </div>
+    <div class="container hot-dishes">
+      <div class="item" data-id="hot1" data-title="蒜蓉小龙虾" data-desc="蒜泥小龙虾是以小龙虾、大蒜头、生抽、五香粉、盐、糖、胡椒粉为原料的菜品" data-image="menu3/shrimp-GarlicCrayfish.jpg" data-time="45分钟">
+        <img class="item-image" src="menu3/shrimp-GarlicCrayfish.jpg" mode="aspectFill" alt="蒜蓉小龙虾" />
+        <div class="item-content">
+          <span class="item-title">蒜蓉小龙虾</span>
+          <span class="item-desc">蒜泥小龙虾是以小龙虾、大蒜头、生抽、五香粉、盐、糖、胡椒粉为原料的菜品</span>
+          <span class="item-time">制作时间：45分钟</span>
+        </div>
+      </div>
+      <div class="item" data-id="hot2" data-title="拔丝土豆" data-desc="拔丝土豆是以白糖、土豆为主料的鲁菜系传统甜菜，又称“拉丝土豆”，以糖丝绵长、外脆内软为特色。" data-image="menu3/else-basipatato.jpg" data-time="25分钟">
+        <img class="item-image" src="menu3/else-basipatato.jpg" alt="拔丝土豆" />
+        <div class="item-content">
+          <span class="item-title">拔丝土豆</span>
+          <span class="item-desc">拔丝土豆是以白糖、土豆为主料的鲁菜系传统甜菜，又称“拉丝土豆”，以糖丝绵长、外脆内软为特色。</span>
+          <span class="item-time">制作时间：25分钟</span>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- 猪肉分类 -->
+    <div class="note">
+      <span class="TheCategery">猪肉</span>
+    </div>
+    <div class="container" id="pork-list"></div>
+
+    <!-- 鱼肉分类 -->
+    <div class="note">
+      <span class="TheCategery">鱼肉</span>
+    </div>
+    <div class="container" id="fish-list"></div>
+
+    <!-- 鸡肉分类 -->
+    <div class="note">
+      <span class="TheCategery">鸡肉</span>
+    </div>
+    <div class="container" id="chicken-list"></div>
+
+    <!-- 小龙虾分类 -->
+    <div class="note">
+      <span class="TheCategery">小龙虾</span>
+    </div>
+    <div class="container" id="crayfish-list"></div>
+
+    <!-- 大虾分类 -->
+    <div class="note">
+      <span class="TheCategery">大虾</span>
+    </div>
+    <div class="container" id="shrimp-list"></div>
+
+    <!-- 牛肉分类 -->
+    <div class="note">
+      <span class="TheCategery">牛肉</span>
+    </div>
+    <div class="container" id="beef-list"></div>
+
+    <!-- 其他分类 -->
+    <div class="note">
+      <span class="TheCategery">其他</span>
+    </div>
+    <div class="container" id="else-list"></div>
+  </div>
+
+  <!-- 购物车页面 -->
+  <div class="page hidden" id="cart-page">
+    <div class="cart-header">
+      <h2>我的购物车</h2>
+      <button class="clear-cart" id="clear-cart">清空购物车</button>
+    </div>
+    <div class="container cart-container" id="cart-list">
+      <!-- 购物车为空提示 -->
+      <div class="cart-empty" id="cart-empty">
+        <p>购物车空空如也~ 快去挑选菜品吧！</p>
+      </div>
+      <!-- 购物车菜品列表（动态生成） -->
+    </div>
+    <div class="cart-footer" id="cart-footer">
+      <div class="total-price">
+        <span>总计：</span>
+        <span class="price-num">0小时</span>
+      </div>
+      <button class="checkout-btn">去结算</button>
+    </div>
+  </div>
+
+  <!-- 加入购物车弹窗 -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">菜品名称</h3>
+        <button class="close-modal" id="close-modal">×</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-image" src="" alt="" class="modal-image" />
+        <p id="modal-desc" class="modal-desc"></p>
+        <div class="quantity-control">
+          <label>数量：</label>
+          <button class="num-btn minus" id="minus-btn">-</button>
+          <input type="number" id="quantity-input" value="1" min="1" />
+          <button class="num-btn plus" id="plus-btn">+</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="cancel-btn" id="cancel-btn">取消</button>
+        <button class="confirm-btn" id="confirm-btn">加入购物车</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 定义菜品数据
+      const data = {
+        items: [
+          {
+            id: 1,
+            image: 'menu3/pork_redcockedPork.jpg',
+            title: '红烧肉',
+            desc: '提起红烧肉（东坡肉），大家自然不能忘记那位将吃红烧肉事业推向高峰的人——苏东坡',
+            time: '120分钟'
+          },
+          {
+            id: 2,
+            image: 'menu3/pork_kidneyAndLiverTogetherDetoct.jpg',
+            title: '肝腰合炒',
+            desc: '肝腰合炒是以猪肝与猪腰为主要食材的川菜经典菜品，讲究刀工精细、火候精准',
+            time: '30分钟'
+          },
+          {
+            id: 3,
+            image: 'menu3/pork-GreenPepperLiver.jpg',
+            title: '青椒肝丝',
+            desc: '此菜甜中带咸微有醋香。含有丰富的铁、蛋白质及维生素A、B12，常食可补血缺铁性贫血的幼儿食用效果极佳',
+            time: '25分钟'
+          },
+          {
+            id: 4,
+            image: 'menu3/pork-GuoTaLiJi.jpg',
+            title: '锅塌里脊',
+            desc: '锅塌里脊是中国天津传统名菜，属天津菜系，以猪里脊、鸡蛋、葱姜末、料酒、盐、面粉等食材为主料',
+            time: '40分钟'
+          },
+          {
+            id: 5,
+            image: 'menu3/jiangdagu.jpg',
+            title: '酱大骨',
+            desc: '酱大骨是以猪大腿骨为主料制作的酱香口味家常菜品，成品骨肉酥烂、酱汁浓郁，传统做法注重保留完整骨髓以提升食用体验',
+            time: '80分钟'
+          },
+          {
+            id: 6,
+            image: 'menu3/jiachangzhouzi.jpg',
+            title: '家常肘子',
+            desc: '成菜如丘，色泽枣红，造型丰满，肉烂胶粘，肥而不腻，瘦而不柴，香醇味美，别有一番风味。',
+            time: '60分钟'
+          },
+          {
+            id: 7,
+            image: 'menu3/yuecaizhugan.jpg',
+            title: '粤菜猪肝',
+            desc: '此菜采取广式做法，先煮后煎，别具风味，猪肝以滑嫩浓香、口感鲜爽为特色。',
+            time: '20分钟'
+          },
+          {
+            id: 8,
+            image: 'menu3/menghuozhugan.jpg',
+            title: '猛火猪肝',
+            desc: '该菜品通过爆香调料与主辅料分步炒制形成川菜特有的浓香风味，成材较快，讲究火候，猪肝软嫩。',
+            time: '20分钟'
+          },
+          {
+            id: 9,
+            image: 'menu3/xiaochaowuhuarou.jpg',
+            title: '小炒五花肉',
+            desc: '小炒五花肉是一道以五花肉为核心食材的家常菜，常见于川渝地区家庭餐桌。成菜色泽红亮，口味麻辣鲜香',
+            time: '30分钟'
+          }
+        ],
+        items2: [
+          {
+            id: 1,
+            image: 'menu3/fish-BoiledFish.jpg',
+            title: '酸菜水煮鱼',
+            desc: '酸菜鱼是四川传统菜肴，主要选用黑鱼或草鱼搭配酸菜、辣椒、花椒等食材烹制而成',
+            time: '35分钟'
+          },
+          {
+            id: 2,
+            image: 'menu3/fish-suanxiangyupian.jpg',
+            title: '蒜香鱼片',
+            desc: '蒜香鱼片是一道以草鱼或黑鱼为主料的中式家常菜，突出蒜香风味。',
+            time: '25分钟'
+          },
+          {
+            id: 3,
+            image: 'menu3/fish-yellow_fin_tuna.jpg',
+            title: '煎封黄花鱼',
+            desc: '煎黄鱼是以黄鱼为主料的家常菜肴，通过腌制后煎制再后焖煮而成，具有咸鲜口味。',
+            time: '40分钟'
+          },
+          {
+            id: 4,
+            image: 'menu3/fish-stir_squidfish.jpg',
+            title: '爆炒鱿鱼',
+            desc: '爆炒鱿鱼是以鲜鱿鱼为主料的辣味家常菜品，辅以蔬菜，采用剞十字花刀、沸水汆烫和旺火快炒的技法制作而成，成品兼具鲜嫩爽脆的特点',
+            time: '15分钟'
+          },
+          {
+            id: 5,
+            image: 'menu3/fish-steamed_squidfish.jpg',
+            title: '清蒸鱿鱼',
+            desc: '清蒸鱿鱼是一道以新鲜鱿鱼为主料的蒸制菜肴，以保留食材本味为核心特色',
+            time: '20分钟'
+          },
+          {
+            id: 6,
+            image: 'menu3/fish-steamed-whitefish(qiaozui).jpg',
+            title: '清蒸白鱼（翘嘴鱼）',
+            desc: '清蒸白鱼属于江苏菜系，白鱼是太湖名贵鱼种，鱼肉细腻可媲美长江鲥鱼。',
+            time: '30分钟'
+          },
+          {
+            id: 7,
+            image: 'menu3/fish-decocted_fakecod.jpg',
+            title: '煎鳕鱼',
+            desc: '煎鳕鱼，是一道以鳕鱼肉为主料，以味精、料酒、葱姜末等为配料制作的美食',
+            time: '25分钟'
+          },
+          {
+            id: 8,
+            image: 'menu3/fish-hongshaodieyu.jpg',
+            title: '红烧鲽鱼',
+            desc: '该菜选用去头鲽鱼为核心原料，辅以葱姜蒜等基础调味料，通过精细火候调控与秘制酱汁调配烹制而成',
+            time: '45分钟'
+          },
+          {
+            id: 9,
+            image: 'menu3/fish-qingzhengguiyu.jpg',
+            title: '清蒸桂鱼',
+            desc: '清蒸桂鱼，别名清蒸鳜鱼，是福建传统名菜，属闽菜系，具有咸鲜口味，常用于健脾开胃及营养调理',
+            time: '40分钟'
+          },
+          {
+            id: 10,
+            image: 'menu3/fish-qingzhengdieyu.jpg',
+            title: '清蒸鲽鱼',
+            desc: '清蒸鲽鱼是以鲽鱼为主料，经蒸制工艺制作的传统菜品。',
+            time: '30分钟'
+          },
+          {
+            id: 11,
+            image: 'menu3/fish-BraisedSturgeon.jpg',
+            title: '红烧鲟鱼',
+            desc: '红烧鲟鱼是一道美味的菜肴。主料有鲟鱼，辅料有葱，姜、盐、料酒等等',
+            time: '60分钟'
+          },
+          {
+            id: 12,
+            image: 'menu3/fish-CrucianAndBeanCubSoup.jpg',
+            title: '鲫鱼豆腐汤',
+            desc: '鲫鱼豆腐汤是一道汉族名菜，属于粤菜菜系，口味咸鲜可口，配用豆腐，益气养血、健脾宽中，豆腐亦富有营养，含蛋白质较高',
+            time: '45分钟'
+          },
+          {
+              id: 13,
+              image: 'menu3/fish-DivingFish.jpg',
+              title: '跳水鱼',
+              desc: '跳水鱼（辣）是一道色香味俱全的传统名菜，属于川菜系。口感鱼肉细滑，椒香微辣，是一道适合烹饪爱好者在家庭聚会中烹制的大众化菜品',
+              time: '50分钟'
+          },
+          {
+            id: 14,
+            image: 'menu3/fish-XiHuSourFish.jpg',
+            title: '西湖醋鱼',
+            desc: '西湖醋鱼，是中国浙江省杭州市传统风味名菜，为浙江菜系，色泽红亮，肉质鲜嫩，酸甜清香',
+            time: '35分钟'
+          },
+          {
+          id: 15,
+          image: 'menu3/fish-steamedBass.jpg',
+          title: '清蒸鲈鱼',
+          desc: '清蒸鲈鱼是广东省传统名菜，属粤菜系，以鲈鱼为主料，配以葱、姜、蒸鱼豉油等辅料蒸制而成，具有肉质细嫩爽滑、口味咸鲜清淡的特点',
+          time: '25分钟'
+          },
+          {
+            id: 0,
+            image: 'menu3/fish-redPepperBoiledFish.jpg',
+            title: '水煮鱼',
+            desc: '水煮鱼，是中国川渝地区的一道特色名菜，属于川菜系，其最早流行于重庆市渝北区翠云乡，“油而不腻、辣而不燥、麻而不苦、肉质滑嫩”是其特色。',
+            time: '40分钟'
+          },
+          {
+            id: 16,
+            image: 'menu3/fish-RedPepperSteamedFIshHead.jpg',
+            title: '剁椒鱼头',
+            desc: '剁椒鱼头是湖南省的传统名菜。菜品色泽红亮、味浓、肉质细嫩。肥而不腻、口感软糯、鲜辣适口',
+            time: '50分钟'
+          }
+        ],
+        items3: [
+          {
+            id: 1,
+            image: 'menu3/chicken-baochaotuji.jpg',
+            title: '爆炒土鸡',
+            desc: '爆炒土鸡是以鸡肉、辣椒为主材的家常菜品，具有香辣入味、肉质鲜嫩的特点，常作为下饭菜肴',
+            time: '35分钟'
+          },
+          {
+            id: 2,
+            image: 'menu3/chicken-colaChickenWings.jpg',
+            title: '可乐鸡翅',
+            desc: '可乐鸡翅是一道融合中西烹饪元素的经典美食，以鸡肉的鲜嫩与可乐的香甜巧妙结合而闻名，成为家庭餐桌和餐厅菜单上的热门菜品',
+            time: '45分钟'
+          },
+          {
+            id: 3,
+            image: 'menu3/chicken-GingerScanllionDetoctedChicken.jpg',
+            title: '姜葱炒鸡',
+            desc: '成菜具有酱香浓郁、肉质紧实的特点，常作为下饭菜肴出现在餐饮中',
+            time: '30分钟'
+          },
+          {
+            id: 4,
+            image: 'menu3/chicken-kungPaoChicken.jpg',
+            title: '宫保鸡丁',
+            desc: '该菜起源于鲁菜酱爆鸡丁与贵州胡辣子鸡丁，由清朝山东巡抚丁宝桢改良推广形成新教新菜式，其名源自丁宝桢被追赠的“太子太保”官衔，并被归纳为北京宫廷菜',
+            time: '25分钟'
+          },
+          {
+            id: 5,
+            image: 'menu3/chicken-large_plate_chicken.jpg',
+            title: '大盘鸡',
+            desc: '大盘鸡是新疆维吾尔自治区塔城地区沙湾市的特色美食，20世纪80年代起源于新疆公路边饭馆的江湖菜。主要用鸡块和土豆块炒炖而成',
+            time: '60分钟'
+          },
+          {
+            id: 6,
+            image: 'menu3/chicken-xiaojianji.jpg',
+            title: '小煎鸡',
+            desc: '小煎鸡为自贡家喻户晓的一道地方特色名菜，属于川菜的小煎类',
+            time: '30分钟'
+          },
+          {
+            id: 7,
+            image: 'menu3/chicken-GarlicChickenWings.jpg',
+            title: '蒜香鸡翅',
+            desc: '成品具有蒜香浓郁、肉质鲜嫩的特点，常见于家庭烹饪及餐饮店菜单',
+            time: '40分钟'
+          }
+        ],
+        items4: [
+          {
+            id: 1,
+            image: 'menu3/shrimp-spicyCrayfish.jpg',
+            title: '麻辣小龙虾',
+            desc: '麻辣小龙虾是湖南省的一道传统名菜，属于湘菜系，该菜品以小龙虾制成，口味麻辣鲜香，色泽红亮，质地滑嫩，滋味香辣',
+            time: '45分钟'
+          },
+          {
+            id: 2,
+            image: 'menu3/shrimp-GarlicCrayfish.jpg',
+            title: '蒜蓉小龙虾',
+            desc: '蒜蓉小龙虾是以小龙虾、大蒜头、生抽、五香粉、盐、糖、胡椒粉为原料的菜品',
+            time: '45分钟'
+          },
+          {
+            id: 3,
+            image: 'menu3/shrimp-ThirteenspiceCrayfish.jpg',
+            title: '十三香小龙虾',
+            desc: '该十三香小龙虾是江苏省盱眙县传统名菜，经煸炒、焖煮制成，具有麻、辣、鲜、香、甜、嫩、酥等复合口感',
+            time: '50分钟'
+          },
+          {
+            id: 4,
+            image: 'menu3/shrimp-oilDetoctedCrayfish.jpg',
+            title: '油焖小龙虾',
+            desc: '油焖小龙虾，是以小龙虾为原料制作的一道菜品。是以焖煮的方式为主要手段制作的一道菜品',
+            time: '40分钟'
+          }
+        ],
+        items5: [
+          {
+            id: 1,
+            image: 'menu3/shrimp-ScaldedPrawns.jpg',
+            title: '白灼大虾',
+            desc: '白灼大虾是以鲜虾为主料的粤菜经典烹饪方式，通过快速沸煮最大限度保留虾肉原汁鲜味',
+            time: '15分钟'
+          },
+          {
+            id: 2,
+            image: 'menu3/shrimp-mustardPrawn.jpg',
+            title: '芥末虾球',
+            desc: '芥末虾球是一道以鲜虾、沙律酱等为原料的菜品',
+            time: '20分钟'
+          },
+          {
+            id: 3,
+            image: 'menu3/shrimp-youmendaxia.jpg',
+            title: '油闷大虾',
+            desc: '油焖大虾是山东省的一道特色名菜，属于鲁菜，使用鲁菜特有的油焖技法，是一道历史悠久的名菜',
+            time: '35分钟'
+          },
+          {
+            id: 4,
+            image: 'menu3/shrimp-GarlicDetoctedShrimp.jpg',
+            title: '蒜蓉虾仁',
+            desc: '蒜蓉虾仁是一道以虾仁为核心食材的中式菜品，属家常菜肴。成品色泽微红，蒜香与鲜味交融，既可作主菜亦可搭配主食',
+            time: '25分钟'
+          },
+          {
+            id: 5,
+            image: 'menu3/shrimp-GarlicOpenShimp.jpg',
+            title: '蒜蓉粉丝开背虾',
+            desc: '蒜蓉粉丝开背虾是一道以大虾和粉丝为主料，搭配蒜蓉蒸制而成的家常菜品',
+            time: '30分钟'
+          }
+        ],
+        items6: [
+          {
+            id: 1,
+            image: 'menu3/beef-BoiledBeef2.jpg',
+            title: '水煮牛肉',
+            desc: '水煮牛肉是以瘦黄牛肉为主料制作而成的特色传统名菜，属川菜系。水煮牛肉以味厚、味重、口味丰富为特色，是一个正宗的盐帮菜',
+            time: '40分钟'
+          },
+          {
+            id: 2,
+            image: 'menu3/beef-CorianderBeef.jpg',
+            title: '香菜牛肉',
+            desc: '香菜牛肉是湘菜系中的一道特色菜品，以牛肉、香菜为主要原料，成品具有清香爽口、香辣味浓的特点',
+            time: '30分钟'
+          },
+          {
+            id: 3,
+            image: 'menu3/beef-BoiledBeef.jpg',
+            title: '水煮牛肉鱼肉',
+            desc: '水煮牛肉搭配水煮鱼，原理类似乱炖',
+            time: '50分钟'
+          },
+          {
+            id: 4,
+            image: 'menu3/lajiaochaoniurou.jpg',
+            title: '辣椒炒牛肉',
+            desc: '辣椒炒牛肉是以牛肉片为主料，搭配青辣椒、芹菜等辅料制作的湘式家常菜。',
+            time: '50分钟'
+          }
+        ],
+        items7: [
+          {
+            id: 1,
+            image: 'menu3/else-basipatato.jpg',
+            title: '拔丝土豆',
+            desc: '拔丝土豆是以白糖、土豆为主料的鲁菜系传统甜菜，又称“拉丝土豆”，以糖丝绵长、外脆内软为特色',
+            time: '25分钟'
+          },
+          {
+            id: 2,
+            image: 'menu3/else-FengweiEggplant.jpg',
+            title: '风味茄子',
+            desc: '风味茄子是一道家常菜，以麻辣酸甜为口味特征，主要食材包括茄子和干红辣椒丝。',
+            time: '20分钟'
+          },
+          {
+            id: 3,
+            image: 'menu3/else-GarlicOyster.jpg',
+            title: '蒜蓉生蚝',
+            desc: '蒜蓉烤生蚝是以新鲜生蚝为主材，经炭火烤制而成的沿海地区特色小吃',
+            time: '15分钟'
+          },
+          {
+            id: 4,
+            image: 'menu3/else-fryDetoctedCrabs.jpg',
+            title: '香煎蟹',
+            desc: '是浙江温州传统名菜，属浙菜系，以梭子蟹为主料，经油煎后佐以多种调料烹制而成。成菜色泽红亮，口味酸甜浓郁，是佐餐佳肴',
+            time: '35分钟'
+          },
+          {
+            id: 5,
+            image: 'menu3/else-hamberger.jpg',
+            title: '汉堡（鸡肉、三文鱼）',
+            desc: '汉堡是一种发源于德国汉堡的食品。其后传入美国，经美国人改良后的美式汉堡风靡全球，是现代西式快餐中的主要食物',
+            time: '30分钟'
+          },
+          {
+            id: 6,
+            image: 'menu3/else-porkwithBean.jpg',
+            title: '豆角炒肉',
+            desc: '豆角炒肉是以四季豆角和猪肉为主料的常见家常炒菜，属中式热菜类',
+            time: '20分钟'
+          },
+          {
+            id: 7,
+            image: 'menu3/else-SteamedStuffBun_Baozi.jpg',
+            title: '生煎包',
+            desc: '生煎包是流行于上海、浙江、江苏及广东的中国特色传统小吃，简称为生煎',
+            time: '90分钟'
+          },
+          {
+              id: 8,
+              image: 'menu3/else-basiEgg.jpg',
+              title: '拔丝鸡蛋',
+              desc: '拔丝鸡蛋，又称酥黄菜、酥白果，是以鸡蛋为主料的传统甜味菜品，常见于中国北方农家宴席及家常烹饪，成品外层酥脆裹糖丝，内里松软，具有滋阴润燥的食补功效',
+              time: '30分钟'
+          }
+        ]
+      };
+
+      // 渲染列表的通用方法
+      function renderList(listData, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        let html = '';
+        listData.forEach(item => {
+          html += `
+            <div class="item" data-id="${item.id}" data-title="${item.title}" data-desc="${item.desc}" data-image="${item.image}" data-time="${item.time}">
+              <img class="item-image" src="${item.image}" alt="${item.title}" />
+              <div class="item-content">
+                <span class="item-title">${item.title}</span>
+                <span class="item-desc">${item.desc}</span>
+                <span class="item-time">制作时间：${item.time}</span>
+              </div>
+            </div>
+          `;
+        })
+        container.innerHTML = html;
+        
+        // 为新渲染的元素绑定点击事件
+        const items = container.querySelectorAll('.item');
+        items.forEach(item => {
+          item.addEventListener('click', handleItemClick);
+        });
+      }
+
+      // 渲染热门菜品
+      function renderHotItems() {
+        const hotContainer = document.querySelector('.hot-dishes');
+        if (!hotContainer) return;
+        // 热门菜品已经在HTML中静态定义，只需绑定事件
+        const hotItems = hotContainer.querySelectorAll('.item');
+        hotItems.forEach(item => {
+          item.addEventListener('click', handleItemClick);
+        });
+      }
+
+      // 渲染各分类列表
+      renderList(data.items, 'pork-list');
+      renderList(data.items2, 'fish-list');
+      renderList(data.items3, 'chicken-list');
+      renderList(data.items4, 'crayfish-list');
+      renderList(data.items5, 'shrimp-list');
+      renderList(data.items6, 'beef-list');
+      renderList(data.items7, 'else-list');
+      renderHotItems();
+
+      // 购物车功能
+      let cartData = JSON.parse(localStorage.getItem('cart')) || [];
+      let currentSelectItem = null;
+
+      // --- 辅助函数：解析时间字符串为小时数 (移到顶层)---
+      function parseTimeToHours(timeStr) {
+          // 例如: "45分钟" -> 0.75小时, "2小时" -> 2小时
+          if (typeof timeStr !== 'string') return 0;
+
+          // 匹配 X小时Y分钟
+          const hourMinMatch = timeStr.match(/(\d+(?:\.\d+)?)\s*小时\s*(\d+)\s*分钟/);
+          if (hourMinMatch) {
+              const hours = parseFloat(hourMinMatch[1]);
+              const minutes = parseInt(hourMinMatch[2]);
+              return hours + minutes / 60;
+          }
+
+          // 匹配 X小时
+          const hourMatch = timeStr.match(/(\d+(?:\.\d+)?)\s*小时/);
+          if (hourMatch) {
+              return parseFloat(hourMatch[1]);
+          }
+
+          // 匹配 Y分钟
+          const minuteMatch = timeStr.match(/(\d+)\s*分钟/);
+          if (minuteMatch) {
+              return parseInt(minuteMatch[1]) / 60;
+          }
+
+          // 如果都不匹配，返回0
+          return 0;
+      }
+
+      // --- 修正后的 renderCart 函数 (移到顶层)---
+      function renderCart() {
+          const cartList = document.getElementById('cart-list');
+          const cartEmpty = document.getElementById('cart-empty');
+          const totalPriceEl = document.querySelector('.price-num');
+
+          if (!cartList || !cartEmpty || !totalPriceEl) {
+              console.error('购物车相关DOM元素未找到');
+              return;
+          }
+
+          // 清空购物车容器，但保留空状态提示
+          cartList.innerHTML = ''; // 直接清空内容，比循环删除更高效
+
+          if (cartData.length === 0) {
+              // 购物车为空
+              cartEmpty.classList.remove('hidden');
+              totalPriceEl.textContent = '0小时';
+              return;
+          }
+
+          // 购物车有商品
+          cartEmpty.classList.add('hidden'); // 隐藏空状态提示
+          let totalHours = 0;
+
+          cartData.forEach((item, index) => { // index 是 cartData 中的索引
+              // 解析单份耗时
+              const singleTimeHours = parseTimeToHours(item.time);
+              const itemTotalHours = singleTimeHours * item.quantity;
+              totalHours += itemTotalHours; // 累加总耗时
+
+              // 创建购物车项的DOM元素
+              const cartItem = document.createElement('div');
+              cartItem.className = 'cart-item';
+              // 不再使用 item.id 作为DOM id，因为可能重复或不合适
+              cartItem.innerHTML = `
+                  <img src="${item.image}" alt="${item.title}" class="cart-item-image" />
+                  <div class="cart-item-info">
+                      <div class="cart-item-title">${item.title}</div>
+                      <div class="cart-item-time">单份耗时: ${item.time}</div>
+                      <div class="cart-item-quantity">
+                          <span>数量: <span class="cart-item-num">${item.quantity}</span></span>
+                      </div>
+                  </div>
+                  <button class="cart-item-delete" data-index="${index}">删除</button>
+              `;
+
+              cartList.appendChild(cartItem);
+          });
+
+          // 更新总耗时显示
+          totalPriceEl.textContent = `${totalHours.toFixed(2)}小时`;
+
+          // 为新添加的删除按钮绑定事件
+          document.querySelectorAll('.cart-item-delete').forEach(btn => {
+              btn.addEventListener('click', (e) => {
+                  const index = parseInt(e.target.dataset.index); // 获取要删除项在 cartData 中的索引
+                  if (!isNaN(index) && index >= 0 && index < cartData.length) {
+                      cartData.splice(index, 1); // 从 cartData 中移除
+                      localStorage.setItem('cart', JSON.stringify(cartData)); // 更新本地存储
+                      renderCart(); // 重新渲染购物车
+                      location.reload(); 
+                  }
+              });
+          });
+      }
+
+
+      // 页面切换逻辑
+      const menuBtn = document.getElementById('menu-btn');
+      const cartBtn = document.getElementById('cart-btn');
+      const menuPage = document.getElementById('menu-page');
+      const cartPage = document.getElementById('cart-page');
+
+      menuBtn.addEventListener('click', () => {
+        menuBtn.classList.add('active');
+        cartBtn.classList.remove('active');
+        menuPage.classList.remove('hidden');
+        cartPage.classList.add('hidden');
+      });
+
+      cartBtn.addEventListener('click', () => {
+        cartBtn.classList.add('active');
+        menuBtn.classList.remove('active');
+        cartPage.classList.remove('hidden');
+        menuPage.classList.add('hidden');
+        renderCart(); // 此时引用的就是顶层定义的最新版 renderCart
+      });
+
+      // 弹窗相关逻辑
+      const modalOverlay = document.getElementById('modal-overlay');
+      const modalTitle = document.getElementById('modal-title');
+      const modalImage = document.getElementById('modal-image');
+      const modalDesc = document.getElementById('modal-desc');
+      const quantityInput = document.getElementById('quantity-input');
+      const minusBtn = document.getElementById('minus-btn');
+      const plusBtn = document.getElementById('plus-btn');
+      const closeModal = document.getElementById('close-modal');
+      const cancelBtn = document.getElementById('cancel-btn');
+      const confirmBtn = document.getElementById('confirm-btn');
+
+      // 打开弹窗
+      function openModal(item) {
+        currentSelectItem = item;
+        modalTitle.textContent = item.title;
+        modalImage.src = item.image;
+        modalImage.alt = item.title;
+        modalDesc.textContent = item.desc;
+        quantityInput.value = 1;
+        modalOverlay.classList.remove('hidden');
+      }
+
+      // 关闭弹窗
+      function closeModalFunc() {
+        modalOverlay.classList.add('hidden');
+        currentSelectItem = null;
+      }
+
+      // 数量控制
+      minusBtn.addEventListener('click', () => {
+        let num = parseInt(quantityInput.value);
+        if (num > 1) {
+          quantityInput.value = num - 1;
+        }
+      });
+
+      plusBtn.addEventListener('click', () => {
+        let num = parseInt(quantityInput.value);
+        quantityInput.value = num + 1;
+      });
+
+      // 关闭弹窗事件
+      closeModal.addEventListener('click', closeModalFunc);
+      cancelBtn.addEventListener('click', closeModalFunc);
+
+      // 处理菜品点击事件
+      function handleItemClick(event) {
+        const itemElement = event.currentTarget;
+        const itemData = {
+          id: itemElement.dataset.id,
+          title: itemElement.dataset.title,
+          desc: itemElement.dataset.desc,
+          image: itemElement.dataset.image,
+          time: itemElement.dataset.time
+        };
+        openModal(itemData);
+      }
+
+      // 为所有已存在的菜品项绑定点击事件
+      const allItems = document.querySelectorAll('.item');
+      allItems.forEach(item => {
+        item.addEventListener('click', handleItemClick);
+      });
+
+      confirmBtn.addEventListener('click', () => {
+                if (!currentSelectItem) return;
+                const quantity = parseInt(quantityInput.value);
+                if (isNaN(quantity) || quantity < 1) {
+                    alert('请输入正确的数量');
+                    return;
+                }
+
+                const existsIndex = cartData.findIndex(item => item.id === currentSelectItem.id);
+
+                if (existsIndex > -1) {
+                    // 已存在，更新数量
+                    cartData[existsIndex].quantity += quantity;
+                } else {
+                    // 新增菜品
+                    cartData.push({
+                        ...currentSelectItem,
+                        quantity: quantity
+                    });
+                }
+
+                // 保存到本地存储
+                localStorage.setItem('cart', JSON.stringify(cartData));
+                // 关闭弹窗
+                closeModalFunc();
+                // 提示
+                alert('加入购物车成功！');
+                // 更新购物车显示 (可选，如果希望在不切换页面的情况下更新)
+                 renderCart();
+                 location.reload();  // 如果启用此行，也会立即更新显示
+            });
+
+
+            // // 初始化购物车渲染 (可选，用于页面加载时显示已有购物车内容)
+             renderCart();
+              // 如果在 cartBtn 事件之前定义 renderCart，这里调用才有效
+    });
+  </script>
+</body>
+</html> 
